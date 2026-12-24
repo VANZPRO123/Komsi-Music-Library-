@@ -10,3 +10,12 @@
 .save-youtube:hover{background:var(--purple-dark)}
 .save-youtube:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.song-youtube-editor>div{align-items:stretch}.song-youtube-editor input{font-size:10px;padding:9px}.save-youtube{padding:0 11px}}
+
+/* Automatic YouTube metadata preview in the upload form */
+.youtube-preview{display:flex;align-items:center;gap:13px;min-width:0;padding:12px;border:1px solid #e9e4fb;border-radius:14px;background:#fbfaff}
+.youtube-preview>img{width:104px;height:70px;flex:0 0 104px;object-fit:cover;border-radius:9px;background:#eeeaf8}
+.youtube-preview-copy{display:grid;gap:5px;min-width:0}
+.youtube-preview-copy strong{font:600 12px/1.45 'Space Grotesk';overflow-wrap:anywhere}
+.youtube-preview-copy small{font-size:10px;color:var(--muted)}
+.youtube-preview-copy span{font-size:10px;color:#7566b3;line-height:1.45}
+@media(max-width:600px){.youtube-preview{gap:10px;padding:10px}.youtube-preview>img{width:88px;height:62px;flex-basis:88px}.youtube-preview-copy strong{font-size:11px}}
