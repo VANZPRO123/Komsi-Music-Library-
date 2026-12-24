@@ -14,11 +14,11 @@ function allowed(){return Boolean(currentUser&&currentUser.email&&currentUser.em
 function normalizeYouTubeUrl(value){
  const raw=clean(value);if(!raw)return null;
  let url;try{url=new URL(raw)}catch(_){throw new Error("Masukkan tautan YouTube yang lengkap.")}
- const host=url.hostname.toLowerCase().replace(/^www\\./,"");let id="";
+ const host=url.hostname.toLowerCase().replace(/^www\./,"");let id="";
  if(host==="youtu.be")id=url.pathname.split("/").filter(Boolean)[0]||"";
  else if(host==="youtube.com"||host==="m.youtube.com"||host==="music.youtube.com"||host==="youtube-nocookie.com"){
   id=url.searchParams.get("v")||"";
-  if(!id){const m=url.pathname.match(/^\\/(?:embed|shorts|live)\\/([A-Za-z0-9_-]{11})/);if(m)id=m[1]}
+  if(!id){const m=url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/);if(m)id=m[1]}
  }else throw new Error("Gunakan tautan dari YouTube.");
  if(!/^[A-Za-z0-9_-]{11}$/.test(id))throw new Error("Link YouTube tidak valid. Pastikan berisi ID video.");
  return "https://www.youtube.com/watch?v="+id;
