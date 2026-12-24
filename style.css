@@ -439,3 +439,12 @@ body{
 .main-footer .footer-admin-login{font-size:8px!important;line-height:1!important;min-height:26px!important;padding:6px 9px!important;border-radius:7px!important;gap:4px!important;letter-spacing:0!important}
 .main-footer .footer-admin-login b{font-size:8px!important}
 @media(max-width:600px){.main-footer .footer-admin-login{font-size:7px!important;min-height:24px!important;padding:5px 8px!important;border-radius:6px!important}}
+
+
+/* Unified login chooser */
+.login-choice-card{max-width:440px}
+.login-choice-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.login-choice-actions .button{min-height:44px;justify-content:center;text-decoration:none}
+.login-choice-actions b{margin-left:5px}
+.footer-admin-login{font:inherit;cursor:pointer}
+@media(max-width:480px){.login-choice-actions{grid-template-columns:1fr}.login-choice-actions .button{width:100%}}
