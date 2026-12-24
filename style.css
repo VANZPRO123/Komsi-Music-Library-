@@ -414,3 +414,11 @@ body{
 .main-footer .footer-admin-login{font-size:10px;letter-spacing:.03em;padding:10px 15px;border-radius:10px;text-decoration:none;color:#fff}
 .main-footer .footer-admin-login b{color:#fff}
 @media(max-width:600px){.main-footer{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}.main-footer>span:last-child{display:flex;letter-spacing:.03em;font-size:9px}.main-footer .footer-admin-login{font-size:9px;padding:9px 12px}}
+
+
+/* Ensure the admin login remains visible at every responsive breakpoint */
+.main-footer>span:last-child{display:flex;align-items:center;gap:10px;letter-spacing:.03em}
+@media(max-width:850px){
+  .main-footer{flex-direction:column;align-items:center;justify-content:center}
+  .main-footer>span:last-child{display:flex;flex-wrap:wrap;justify-content:center}
+}
