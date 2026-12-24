@@ -110,7 +110,7 @@
         <div id="noResultsState" class="state-panel" hidden><div class="state-symbol">⌕</div><strong>Lagu tidak ditemukan</strong><p>Coba kata kunci atau filter genre yang berbeda.</p><button class="button button-outline" id="clearFiltersBtn" type="button">Hapus filter</button></div>
         <div class="song-grid" id="songGrid"></div>
       </section>
-      <footer class="main-footer"><span><span class="footer-dot"></span> Dibuat untuk komunitas KOMSI</span><span><a class="button button-primary footer-admin-login" href="./admin.html">♙ Login Admin <b>↗</b></a> <span>PLAY YOUR OWN STORY <b>✦</b></span></span></footer>
+      <footer class="main-footer"><span><span class="footer-dot"></span> Dibuat untuk komunitas KOMSI</span><span><button class="button button-primary footer-admin-login" id="openLoginChoiceBtn" type="button">♙ Login <b>↗</b></button> <span>PLAY YOUR OWN STORY <b>✦</b></span></span></footer>
     </main>
   </div>
 
@@ -130,6 +130,15 @@
   </section>
 
 
+  <div class="modal-backdrop" id="loginChoiceModal" hidden>
+    <section class="modal-card login-choice-card" role="dialog" aria-modal="true" aria-labelledby="loginChoiceTitle">
+      <div class="modal-header"><div><div class="eyebrow eyebrow-dark">KOMSI MUSIC LIBRARY</div><h2 id="loginChoiceTitle">Pilih <span>akses login</span></h2><p>Masuk sesuai jenis akun yang kamu gunakan.</p></div><button class="modal-close" id="closeLoginChoiceBtn" type="button" aria-label="Tutup">×</button></div>
+      <div class="login-choice-actions">
+        <button class="button button-primary" id="chooseMemberLoginBtn" type="button">Login Anggota <b>↗</b></button>
+        <a class="button button-outline" href="./admin.html">Login Admin <b>↗</b></a>
+      </div>
+    </section>
+  </div>
   <div class="modal-backdrop" id="memberAuthModal" hidden>
     <section class="modal-card member-auth-card" role="dialog" aria-modal="true" aria-labelledby="memberAuthTitle">
       <div class="modal-header"><div><div class="eyebrow eyebrow-dark">KOMSI MEMBER ACCOUNT</div><h2 id="memberAuthTitle">Akun <span>anggota</span></h2><p>Masuk atau daftar untuk menyimpan favorit dan playlist di semua perangkat.</p></div><button class="modal-close" id="closeMemberAuthBtn" type="button" aria-label="Tutup">×</button></div>
