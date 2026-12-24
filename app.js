@@ -24,7 +24,7 @@
     playerTitle: $("#playerTitle"), playerArtist: $("#playerArtist"),
     playPause: $("#playPauseBtn"), progress: $("#progressRange"),
     currentTime: $("#currentTime"), duration: $("#durationText"),
-    volume: $("#volumeRange"), login: $("#adminLoginBtn"), logout: $("#logoutBtn"), memberAuth: $("#memberAuthBtn"), memberAuthModal: $("#memberAuthModal")
+    volume: $("#volumeRange"), login: $("#adminLoginBtn"), logout: $("#logoutBtn"), memberAuth: $("#memberAuthBtn"), memberAuthModal: $("#memberAuthModal"), loginChoiceModal: $("#loginChoiceModal")
   };
 
   let db = null;
@@ -93,7 +93,7 @@
     if (els.memberAuth) {
       els.memberAuth.hidden = isAdmin();
       const displayName = currentUser?.user_metadata?.display_name;
-      els.memberAuth.textContent = currentUser ? (displayName ? String(displayName).slice(0, 18) : "Akun Anggota") : "Login Anggota";
+      els.memberAuth.textContent = currentUser ? (displayName ? String(displayName).slice(0, 18) : "Akun Anggota") : "Login";
     }
     if (els.logout) { els.logout.hidden = !currentUser || isAdmin(); els.logout.textContent = "Keluar"; }
     $$(".delete-song").forEach(button => button.hidden = !isAdmin());
@@ -543,8 +543,15 @@
 
   function bindEvents() {
     if (els.login) els.login.addEventListener("click", () => loginAdmin());
+    const loginChoiceButton = $("#openLoginChoiceBtn");
+    if (loginChoiceButton) loginChoiceButton.addEventListener("click", openLoginChoice);
+    const closeLoginChoiceButton = $("#closeLoginChoiceBtn");
+    if (closeLoginChoiceButton) closeLoginChoiceButton.addEventListener("click", closeLoginChoice);
+    if (els.loginChoiceModal) els.loginChoiceModal.addEventListener("click", event => { if (event.target === els.loginChoiceModal) closeLoginChoice(); });
+    const chooseMemberLoginButton = $("#chooseMemberLoginBtn");
+    if (chooseMemberLoginButton) chooseMemberLoginButton.addEventListener("click", () => { closeLoginChoice(); openMemberAuth(); });
     els.logout.addEventListener("click", logoutAdmin);
-    els.memberAuth.addEventListener("click", () => currentUser && !isAdmin() ? openProfile() : openMemberAuth());
+    els.memberAuth.addEventListener("click", () => currentUser && !isAdmin() ? openProfile() : openLoginChoice());
     $("#closeProfileBtn").addEventListener("click", closeProfile);
     $("#cancelProfileBtn").addEventListener("click", closeProfile);
     $("#profileModal").addEventListener("click", event => { if (event.target === $("#profileModal")) closeProfile(); });
@@ -829,6 +836,15 @@
     }
   }
 
+  function openLoginChoice() {
+    if (!els.loginChoiceModal) { openMemberAuth(); return; }
+    els.loginChoiceModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeLoginChoice() {
+    if (els.loginChoiceModal) els.loginChoiceModal.hidden = true;
+    document.body.style.overflow = "";
+  }
   function openMemberAuth() {
     els.memberAuthModal.hidden = false;
     document.body.style.overflow = "hidden";
