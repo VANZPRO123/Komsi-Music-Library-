@@ -793,12 +793,26 @@
     if (window.supabase && typeof window.supabase.createClient === "function") return;
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
+      let settled = false;
+      const finish = error => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
+        script.onload = null;
+        script.onerror = null;
+        if (error) reject(error);
+        else resolve();
+      };
+      const timeout = window.setTimeout(() => {
+        script.remove();
+        finish(new Error("Supabase JS terlalu lama dimuat. Periksa koneksi internet atau CDN."));
+      }, 10000);
       script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
       script.async = true;
       script.onload = () => window.supabase && typeof window.supabase.createClient === "function"
-        ? resolve()
-        : reject(new Error("Library Supabase JS berhasil dimuat tetapi createClient tidak ditemukan."));
-      script.onerror = () => reject(new Error("Gagal memuat Supabase JS. Periksa koneksi internet atau pemblokir konten."));
+        ? finish()
+        : finish(new Error("Supabase JS termuat tetapi createClient tidak ditemukan."));
+      script.onerror = () => finish(new Error("Gagal memuat Supabase JS dari CDN. Periksa koneksi internet atau pemblokir konten."));
       document.head.appendChild(script);
     });
   }
@@ -833,10 +847,22 @@
     })();
     bindEvents(); updateActiveNavigation(); setAdminUI();
     try {
-      await supabaseReady;
-      const { data, error } = await db.auth.getSession();
-      if (error) console.warn("Get session:", error.message);
-      currentUser = data && data.session ? data.session.user : null;
+      await Promise.race([
+        supabaseReady,
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Inisialisasi Supabase melewati batas waktu 10 detik.")), 10000))
+      ]);
+      // Pemeriksaan sesi tidak boleh menahan tampilan koleksi lagu.
+      try {
+        const sessionResult = await Promise.race([
+          db.auth.getSession(),
+          new Promise((_, reject) => window.setTimeout(() => reject(new Error("Pemeriksaan sesi terlalu lama.")), 5000))
+        ]);
+        if (sessionResult.error) console.warn("Get session:", sessionResult.error.message);
+        currentUser = sessionResult.data && sessionResult.data.session ? sessionResult.data.session.user : null;
+      } catch (sessionError) {
+        console.warn("Session check skipped:", sessionError);
+        currentUser = null;
+      }
       if (currentUser) {
         // Sinkronisasi playlist/favorit berjalan di latar belakang agar tidak menahan koleksi lagu.
         loadMemberData().catch(error => {
