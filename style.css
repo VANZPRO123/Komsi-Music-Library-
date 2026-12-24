@@ -448,3 +448,40 @@ body{
 .login-choice-actions b{margin-left:5px}
 .footer-admin-login{font:inherit;cursor:pointer}
 @media(max-width:480px){.login-choice-actions{grid-template-columns:1fr}.login-choice-actions .button{width:100%}}
+
+
+/* Dedicated mobile homepage navigation */
+.mobile-main-nav{display:none}
+@media(max-width:850px){
+  .mobile-main-nav{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+    margin:0 0 14px;
+    padding:5px;
+    border:1px solid #e9e6f1;
+    border-radius:14px;
+    background:rgba(255,255,255,.92);
+    box-shadow:0 5px 18px rgba(35,25,65,.045);
+  }
+  .mobile-nav-item{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:39px;
+    padding:7px 8px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:#777482;
+    font:600 11px 'DM Sans',sans-serif;
+    transition:background .18s ease,color .18s ease;
+  }
+  .mobile-nav-item>span{font-size:17px;line-height:1}
+  .mobile-nav-item.active{background:#f0edff;color:#684bd7}
+  .mobile-nav-item:focus-visible{outline:3px solid rgba(118,87,246,.3);outline-offset:1px}
+}
+@media(max-width:380px){
+  .mobile-nav-item{gap:5px;font-size:10px;padding:7px 4px}
+}
