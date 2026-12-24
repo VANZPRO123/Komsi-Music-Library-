@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./admin.css?v=20261224-youtube1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
-<script defer src="./admin.js?v=20261224-youtube2"></script>
+<script defer src="./admin.js?v=20261224-one-link1"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -61,31 +61,26 @@
       <p class="muted">Lengkapi informasi lagu, lalu unggah audio dan cover ke penyimpanan KOMSI.</p>
       <form id="uploadForm">
         <div class="form-grid">
-          <label>Judul lagu *
-            <input name="title" type="text" maxlength="180" required placeholder="Contoh: Senja di Jember">
+          <label class="wide">Link YouTube *
+            <input name="youtube" type="url" inputmode="url" autocomplete="off" required placeholder="Tempel link video YouTube KOMSI di sini">
+            <small>Judul, nama kanal, cover, dan embed akan diambil otomatis dari video.</small>
           </label>
-          <label>Nama artis
-            <input name="artist" type="text" maxlength="180" placeholder="Nama penyanyi / band">
-          </label>
-          <label>Genre
-            <input name="genre" type="text" maxlength="80" placeholder="Pop, Indie, Rock...">
-          </label>
-          <label class="wide">Link YouTube (opsional)
-            <input name="youtube" type="url" inputmode="url" placeholder="https://youtu.be/... atau https://youtube.com/watch?v=...">
-            <small>Video YouTube akan tampil sebagai embed pada kartu lagu. Boleh dikosongkan.</small>
-          </label>
-          <label>File audio *
+          <div class="youtube-preview wide" id="youtubePreview" hidden aria-live="polite">
+            <img id="youtubePreviewImage" src="" alt="Pratinjau thumbnail YouTube">
+            <div class="youtube-preview-copy">
+              <strong id="youtubePreviewTitle">Mengambil informasi video...</strong>
+              <small id="youtubePreviewArtist"></small>
+              <span id="youtubeMetaStatus">Menunggu link YouTube.</span>
+            </div>
+          </div>
+          <label class="wide">File audio *
             <input name="audio" type="file" accept="audio/*" required>
-            <small>Format audio · Maksimal 100 MB.</small>
-          </label>
-          <label class="wide">Cover lagu (opsional)
-            <input name="cover" type="file" accept="image/*">
-            <small>Format gambar · Maksimal 10 MB.</small>
+            <small>Tambahkan file audio MP3 atau format audio lain · Maksimal 100 MB.</small>
           </label>
         </div>
         <div class="progress" id="progress" role="progressbar" aria-label="Progres upload" aria-valuemin="0" aria-valuemax="100" hidden><span id="progressBar"></span></div>
         <p class="notice" id="uploadNotice" role="status" aria-live="polite"></p>
-        <button class="primary" id="uploadButton" type="submit">Upload lagu ke library ↗</button>
+        <button class="primary" id="uploadButton" type="submit">Tambahkan lagu ke library ↗</button>
       </form>
     </section>
 
