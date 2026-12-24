@@ -24,7 +24,7 @@
     playerTitle: $("#playerTitle"), playerArtist: $("#playerArtist"),
     playPause: $("#playPauseBtn"), progress: $("#progressRange"),
     currentTime: $("#currentTime"), duration: $("#durationText"),
-    volume: $("#volumeRange"), login: $("#adminLoginBtn"), logout: $("#logoutBtn"), memberAuth: $("#memberAuthBtn"), memberAuthModal: $("#memberAuthModal"), loginChoiceModal: $("#loginChoiceModal")
+    volume: $("#volumeRange"), login: $("#adminLoginBtn"), logout: $("#logoutBtn"), memberAuth: $("#memberAuthBtn"), memberAuthModal: $("#memberAuthModal"), 
   };
 
   let db = null;
@@ -86,14 +86,11 @@
 
   function setAdminUI() {
     // Pengelolaan koleksi dipindahkan ke halaman admin.html.
-    if (els.login) {
-      els.login.hidden = isAdmin();
-      els.login.textContent = "Login Admin";
-    }
+    if (els.login) els.login.hidden = true;
     if (els.memberAuth) {
-      els.memberAuth.hidden = isAdmin();
+      els.memberAuth.hidden = false;
       const displayName = currentUser?.user_metadata?.display_name;
-      els.memberAuth.textContent = currentUser ? (displayName ? String(displayName).slice(0, 18) : "Akun Anggota") : "Login";
+      els.memberAuth.textContent = isAdmin() ? "Portal Admin ↗" : currentUser ? (displayName ? String(displayName).slice(0, 18) : "Akun Anggota") : "Login";
     }
     if (els.logout) { els.logout.hidden = !currentUser || isAdmin(); els.logout.textContent = "Keluar"; }
     $$(".delete-song").forEach(button => button.hidden = !isAdmin());
@@ -542,16 +539,15 @@
   }
 
   function bindEvents() {
-    if (els.login) els.login.addEventListener("click", () => loginAdmin());
-    const loginChoiceButton = $("#openLoginChoiceBtn");
-    if (loginChoiceButton) loginChoiceButton.addEventListener("click", openLoginChoice);
-    const closeLoginChoiceButton = $("#closeLoginChoiceBtn");
-    if (closeLoginChoiceButton) closeLoginChoiceButton.addEventListener("click", closeLoginChoice);
-    if (els.loginChoiceModal) els.loginChoiceModal.addEventListener("click", event => { if (event.target === els.loginChoiceModal) closeLoginChoice(); });
-    const chooseMemberLoginButton = $("#chooseMemberLoginBtn");
-    if (chooseMemberLoginButton) chooseMemberLoginButton.addEventListener("click", () => { closeLoginChoice(); openMemberAuth(); });
+    if (els.login) els.login.hidden = true;
     els.logout.addEventListener("click", logoutAdmin);
-    els.memberAuth.addEventListener("click", () => currentUser && !isAdmin() ? openProfile() : openLoginChoice());
+    els.memberAuth.addEventListener("click", () => {
+      if (isAdmin()) { window.location.href = "./admin.html"; return; }
+      if (currentUser) { openProfile(); return; }
+      openMemberAuth();
+    });
+    const footerLogin = $("#openLoginChoiceBtn");
+    if (footerLogin) footerLogin.addEventListener("click", openMemberAuth);
     $("#closeProfileBtn").addEventListener("click", closeProfile);
     $("#cancelProfileBtn").addEventListener("click", closeProfile);
     $("#profileModal").addEventListener("click", event => { if (event.target === $("#profileModal")) closeProfile(); });
@@ -836,15 +832,6 @@
     }
   }
 
-  function openLoginChoice() {
-    if (!els.loginChoiceModal) { openMemberAuth(); return; }
-    els.loginChoiceModal.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-  function closeLoginChoice() {
-    if (els.loginChoiceModal) els.loginChoiceModal.hidden = true;
-    document.body.style.overflow = "";
-  }
   function openMemberAuth() {
     els.memberAuthModal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -864,10 +851,6 @@
     event.preventDefault();
     const form = event.currentTarget;
     const email = clean(form.elements.email.value).toLowerCase();
-    if (email === ADMIN_EMAIL.toLowerCase()) {
-      toast("Gunakan tombol Login Admin.", "error");
-      return;
-    }
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     try {
@@ -876,10 +859,17 @@
       if (result.error) throw result.error;
       closeMemberAuth();
       form.reset();
+      if (result.data.user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        currentUser = result.data.user;
+        setAdminUI();
+        toast("Login admin berhasil. Membuka Portal Admin...", "success");
+        window.location.href = "./admin.html";
+        return;
+      }
       await loadMemberData();
       setAdminUI();
       renderSongs();
-      toast("Berhasil masuk. Favorit dan playlist sudah disinkronkan.", "success");
+      toast("Berhasil masuk sebagai anggota. Favorit dan playlist sudah disinkronkan.", "success");
       if (pendingCreatePlaylist) {
         pendingCreatePlaylist = false;
         openCreatePlaylistModal();
