@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=adminmobile2">
+  <link rel="stylesheet" href="style.css?v=20261224-mobilenav1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
-  <script defer src="app.js?v=20261224-autologin1"></script>
+  <script defer src="app.js?v=20261224-mobilenav1"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -58,6 +58,12 @@
           <button class="button button-primary" id="logoutBtn" type="button" hidden>Keluar</button>
         </div>
       </header>
+
+      <nav class="mobile-main-nav" aria-label="Navigasi utama mobile">
+        <button class="mobile-nav-item active" type="button" data-mobile-view="discover" aria-current="page"><span aria-hidden="true">⌂</span><small>Discover</small></button>
+        <button class="mobile-nav-item" type="button" data-mobile-view="all"><span aria-hidden="true">♫</span><small>Semua Lagu</small></button>
+        <button class="mobile-nav-item" type="button" data-mobile-view="favorites"><span aria-hidden="true">♡</span><small>Favorit</small></button>
+      </nav>
 
       <section class="hero">
         <div class="hero-copy">
