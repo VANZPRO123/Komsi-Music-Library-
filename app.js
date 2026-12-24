@@ -291,8 +291,8 @@
       const button = $(selector);
       if (button) button.classList.toggle("active", button.id === activeId);
     });
-    $("#playlistNavList .playlist-nav-item, #mobilePlaylistNavList .playlist-nav-item").forEach(button => button.classList.toggle("active", button.dataset.playlistId === activePlaylistId && activeView === "playlist"));
-    $(".mobile-nav-item").forEach(button => {
+    $$("#playlistNavList .playlist-nav-item, #mobilePlaylistNavList .playlist-nav-item").forEach(button => button.classList.toggle("active", button.dataset.playlistId === activePlaylistId && activeView === "playlist"));
+    $$(".mobile-nav-item").forEach(button => {
       const active = button.dataset.mobileView === activeView || (button.dataset.mobileView === "discover" && activeView === "playlist");
       button.classList.toggle("active", active);
       if (active) button.setAttribute("aria-current", "page");
