@@ -14,13 +14,24 @@
     if (isEmbedHome) {
       document.documentElement.classList.add("embed-mode");
       document.addEventListener("click", function(event) {
-        const control = event.target.closest("button, a, [role='button']");
+        const control = event.composedPath().find(function(node) {
+          return node instanceof Element && node.matches("button, a, [role='button']");
+        });
         if (!control) return;
+
         event.preventDefault();
         event.stopPropagation();
         event.stopImmediatePropagation();
-        const originalPage = new URL(location.pathname, location.origin).href;
-        window.open(originalPage, "_blank", "noopener");
+
+        const originalPage = "https://vanzpro123.github.io/Komsi-Music-Library-/";
+        const newTab = document.createElement("a");
+        newTab.href = originalPage;
+        newTab.target = "_blank";
+        newTab.rel = "noopener noreferrer";
+        newTab.style.display = "none";
+        document.body.appendChild(newTab);
+        newTab.click();
+        newTab.remove();
       }, true);
     }
   </script>
@@ -29,196 +40,3 @@
   <script defer src="app.js?v=20261224-memberloginfix1"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="KOMSI Music Library beranda">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>KOMSI</strong><small>MUSIC LIBRARY</small></span>
-      </a>
-      <div class="side-label">MENU</div>
-      <nav class="side-nav" aria-label="Navigasi utama">
-        <button class="nav-item active" id="homeNav" type="button"><span class="nav-icon">⌂</span> Discover</button>
-        <button class="nav-item" id="allSongsNav" type="button"><span class="nav-icon">♫</span> Semua Lagu</button>
-        <button class="nav-item" id="favoritesNav" type="button"><span class="nav-icon">♡</span> Favorit</button>
-      </nav>
-      <div class="playlist-sidebar">
-        <div class="playlist-sidebar-heading"><span>PLAYLIST PRIBADI</span><button id="createPlaylistBtn" type="button" aria-label="Buat playlist" title="Buat playlist">＋</button></div>
-        <div id="playlistNavList" class="playlist-nav-list"><p class="playlist-nav-empty">Belum ada playlist</p></div>
-      </div>
-      <div class="sidebar-bottom">
-        <div class="sidebar-note">
-          <span class="note-icon">✦</span>
-          <strong>Music connects us.</strong>
-          <p>Temukan lagu, simpan momen, dan nikmati setiap nada.</p>
-        </div>
-        <p class="side-foot">© <span id="yearText"></span> KOMSI</p>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div class="mobile-brand">
-          <span class="brand-mark"><span></span><span></span><span></span></span>
-          <strong>KOMSI</strong>
-        </div>
-        <label class="search-box" for="searchInput">
-          <span class="search-icon">⌕</span>
-          <input id="searchInput" type="search" placeholder="Cari judul, artis, atau genre..." autocomplete="off">
-          <kbd>SEARCH</kbd>
-        </label>
-        <div class="top-actions">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="status-label" id="connectionStatus">Menghubungkan</span>
-          <button class="button button-outline" id="memberAuthBtn" type="button">Login</button>
-          <button class="button button-primary" id="logoutBtn" type="button" hidden>Keluar</button>
-        </div>
-      </header>
-
-      <nav class="mobile-main-nav" aria-label="Navigasi utama mobile">
-        <button class="mobile-nav-item active" type="button" data-mobile-view="discover" aria-current="page"><span aria-hidden="true">⌂</span><small>Discover</small></button>
-        <button class="mobile-nav-item" type="button" data-mobile-view="all"><span aria-hidden="true">♫</span><small>Semua Lagu</small></button>
-        <button class="mobile-nav-item" type="button" data-mobile-view="favorites"><span aria-hidden="true">♡</span><small>Favorit</small></button>
-      </nav>
-
-      <section class="hero">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> SELAMAT DATANG DI</div>
-          <h1><span class="hero-brand">KOMSI</span> Music Library</h1>
-          <p>Dengarkan. Rasakan. Nikmati.</p>
-          <div class="hero-actions">
-            <button class="button button-light" id="exploreBtn" type="button">Jelajahi koleksi <span>↗</span></button>
-          </div>
-          <div class="hero-meta"><span class="hero-meta-icon">♫</span><span id="heroMetaText">Koleksi musik KOMSI</span></div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-glow"></div>
-          <div class="art-disc"><div class="disc-ring ring-one"></div><div class="disc-ring ring-two"></div><div class="disc-ring ring-three"></div><div class="disc-center">K<span>✦</span></div></div>
-          <div class="floating-tag tag-top">SOUND ON <span>↗</span></div>
-          <div class="floating-tag tag-bottom"><span class="equalizer"><i></i><i></i><i></i><i></i></span> FEEL THE MOMENT</div>
-        </div>
-        <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-      </section>
-
-      <section class="stats-row" aria-label="Statistik koleksi">
-        <div class="stat-card"><span class="stat-icon">♫</span><div><span class="stat-label">TOTAL LAGU</span><strong id="totalSongs">0</strong></div></div>
-        <div class="stat-card"><span class="stat-icon">◉</span><div><span class="stat-label">TOTAL PEMUTARAN</span><strong id="totalPlays">0</strong></div></div>
-        <div class="stat-card"><span class="stat-icon">✦</span><div><span class="stat-label">GENRE TERPOPULER</span><strong id="topPlayedGenre">—</strong></div></div>
-        <div class="stat-card"><span class="stat-icon">♬</span><div><span class="stat-label">JUMLAH GENRE</span><strong id="totalGenres">0</strong></div></div>
-      </section>
-
-      <section class="listening-section" aria-label="Statistik lagu terpopuler">
-        <div class="section-heading stats-heading">
-          <div><div class="eyebrow eyebrow-dark">INSIGHT PEMUTARAN</div><h2>Yang paling <span>sering diputar</span></h2><p class="section-subtitle">Peringkat lagu berdasarkan jumlah pemutaran.</p></div>
-          <div class="ranking-total"><strong id="topSongCount">0</strong><span>lagu pernah diputar</span></div>
-        </div>
-        <div class="ranking-panel" id="topSongsList"><p class="ranking-empty">Memuat statistik pemutaran...</p></div>
-      </section>
-
-      <section class="mobile-playlists" aria-label="Playlist pribadi"><div class="mobile-playlists-heading"><div><span class="eyebrow eyebrow-dark">KOLEKSI PRIBADI</span><h2>Playlist <span>saya</span></h2><p>Susun lagu favoritmu dalam satu tempat.</p></div><button id="mobileCreatePlaylistBtn" type="button">＋ Buat playlist</button></div><div id="mobilePlaylistNavList" class="mobile-playlist-list"><p class="playlist-nav-empty">Belum ada playlist</p></div></section><section class="library-section" id="librarySection"><div class="playlist-detail" id="playlistDetail" hidden><div class="playlist-detail-cover" id="playlistDetailCover">♫</div><div class="playlist-detail-copy"><div class="eyebrow eyebrow-dark">PLAYLIST PRIBADI</div><h2 id="playlistDetailName">Playlist</h2><p id="playlistDetailMeta" class="section-subtitle">0 lagu</p><div class="playlist-detail-actions"><button class="button button-primary" id="playlistPlayBtn" type="button">▶ Putar semua</button><button class="button button-outline" id="playlistShuffleBtn" type="button">⤨ Acak</button><button class="button button-outline" id="playlistRepeatBtn" type="button">↻ Ulangi</button><button class="button button-outline" id="playlistRenameBtn" type="button">✎ Ubah nama</button><button class="button button-outline" id="playlistClearBtn" type="button">Kosongkan</button></div></div></div>
-        <div class="section-heading">
-          <div><div class="eyebrow eyebrow-dark">PILIHAN UNTUKMU</div><h2>Jelajahi <span>koleksi</span></h2><p class="section-subtitle">Temukan lagu yang cocok dengan suasana hatimu.</p></div>
-        </div>
-        <div class="filter-row">
-          <div class="genre-chips" id="genreChips">
-            <button class="chip active" data-genre="all" type="button">Semua</button>
-          </div>
-          <div class="sort-wrap"><label for="sortSelect">Urutkan</label><select id="sortSelect"><option value="newest">Terbaru</option><option value="oldest">Terlama</option><option value="az">Judul A–Z</option><option value="za">Judul Z–A</option><option value="played">Paling sering diputar</option></select></div>
-        </div>
-
-        <div id="loadingState" class="state-panel"><div class="loader"></div><strong>Menyiapkan koleksi musik...</strong><p>Sebentar, kami sedang mengambil daftar lagu.</p></div>
-        <div id="errorState" class="state-panel" hidden><div class="state-symbol">!</div><strong>Koleksi belum bisa dimuat</strong><p id="errorMessage">Periksa koneksi atau konfigurasi Supabase.</p><button class="button button-outline" id="retryBtn" type="button">Coba lagi</button></div>
-        <div id="emptyState" class="state-panel" hidden><div class="empty-disc">♫</div><strong>Belum ada lagu di sini</strong><p>Koleksi musik KOMSI akan muncul di sini saat tersedia.</p></div>
-        <div id="noResultsState" class="state-panel" hidden><div class="state-symbol">⌕</div><strong>Lagu tidak ditemukan</strong><p>Coba kata kunci atau filter genre yang berbeda.</p><button class="button button-outline" id="clearFiltersBtn" type="button">Hapus filter</button></div>
-        <div class="song-grid" id="songGrid"></div>
-      </section>
-      <footer class="main-footer"><span><span class="footer-dot"></span> Dibuat untuk komunitas KOMSI</span><span><button class="button button-primary footer-admin-login" id="openLoginChoiceBtn" type="button">♙ Login <b>↗</b></button> <span>PLAY YOUR OWN STORY <b>✦</b></span></span></footer>
-    </main>
-  </div>
-
-  <section class="player-bar" id="playerBar" aria-label="Pemutar musik">
-    <div class="player-track">
-      <div class="player-cover" id="playerCover"><span>♫</span></div>
-      <div class="player-track-copy"><strong id="playerTitle">Pilih lagu untuk diputar</strong><span id="playerArtist">KOMSI Music Library</span></div>
-    </div>
-    <div class="player-controls">
-      <button class="player-control" id="prevBtn" type="button" aria-label="Lagu sebelumnya" title="Lagu sebelumnya">⏮</button>
-      <button class="player-play" id="playPauseBtn" type="button" aria-label="Putar atau jeda" title="Putar">▶</button>
-      <button class="player-control" id="nextBtn" type="button" aria-label="Lagu berikutnya" title="Lagu berikutnya">⏭</button>
-      <div class="progress-wrap"><span id="currentTime">0:00</span><input id="progressRange" type="range" min="0" max="100" value="0" aria-label="Posisi lagu"><span id="durationText">0:00</span></div>
-    </div>
-    <div class="player-volume"><span>♪</span><input id="volumeRange" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume"></div>
-    <audio id="audioElement" preload="metadata"></audio>
-  </section>
-
-
-  <div class="modal-backdrop" id="memberAuthModal" hidden>
-    <section class="modal-card member-auth-card" role="dialog" aria-modal="true" aria-labelledby="memberAuthTitle">
-      <div class="modal-header"><div><div class="eyebrow eyebrow-dark">KOMSI MEMBER ACCOUNT</div><h2 id="memberAuthTitle">Akun <span>anggota</span></h2><p>Masuk atau daftar untuk menyimpan favorit dan playlist di semua perangkat.</p></div><button class="modal-close" id="closeMemberAuthBtn" type="button" aria-label="Tutup">×</button></div>
-      <div class="auth-tabs"><button class="auth-tab active" id="memberSignInTab" type="button">Masuk</button><button class="auth-tab" id="memberSignUpTab" type="button">Daftar</button></div>
-      <form id="memberSignInForm" class="member-auth-form">
-        <label class="form-field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
-        <label class="form-field"><span>Password</span><input name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Minimal 6 karakter" required></label>
-        <button class="button button-primary auth-submit" type="submit">Masuk ke akun</button>
-      </form>
-      <form id="memberSignUpForm" class="member-auth-form" hidden>
-        <label class="form-field"><span>Nama anggota</span><input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Nama lengkap" required></label>
-        <label class="form-field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
-        <label class="form-field"><span>Password</span><input name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Minimal 6 karakter" required></label>
-        <label class="form-field"><span>Ulangi password</span><input name="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Ulangi password" required></label>
-        <button class="button button-primary auth-submit" type="submit">Buat akun anggota</button>
-      </form>
-      <p class="form-notice auth-notice">Gunakan email aktif untuk verifikasi akun dan pemulihan password.</p>
-    </section>
-  </div>
-  <div class="modal-backdrop" id="profileModal" hidden>
-    <section class="modal-card profile-card" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
-      <div class="modal-header"><div><div class="eyebrow eyebrow-dark">MEMBER SETTINGS</div><h2 id="profileTitle">Profil <span>anggota</span></h2><p>Perbarui informasi akun KOMSI Music Library.</p></div><button class="modal-close" id="closeProfileBtn" type="button" aria-label="Tutup">×</button></div>
-      <form id="profileForm">
-        <label class="form-field"><span>Nama tampilan</span><input id="profileName" name="displayName" type="text" maxlength="80" autocomplete="name" required></label>
-        <label class="form-field profile-field-spaced"><span>Email akun</span><input id="profileEmail" type="email" readonly disabled></label>
-        <div class="profile-password-heading"><strong>Ganti password</strong><small>Kosongkan jika tidak ingin mengganti password.</small></div>
-        <label class="form-field"><span>Password baru</span><input name="newPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter"></label>
-        <label class="form-field profile-field-spaced"><span>Ulangi password baru</span><input name="confirmNewPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Ulangi password baru"></label>
-        <div class="form-actions"><button class="button button-outline" id="cancelProfileBtn" type="button">Batal</button><button class="button button-primary" id="saveProfileBtn" type="submit">Simpan perubahan</button></div>
-      </form>
-    </section>
-  </div>
-  <div class="modal-backdrop" id="uploadModal" hidden>
-    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header"><div><div class="eyebrow eyebrow-dark">ADMIN WORKSPACE</div><h2 id="modalTitle">Upload <span>lagu</span></h2><p>Tambahkan musik baru ke koleksi KOMSI.</p></div><button class="modal-close" id="closeModalBtn" type="button" aria-label="Tutup">×</button></div>
-      <form id="uploadForm">
-        <div class="form-grid">
-          <label class="form-field field-full"><span>Judul lagu <b>*</b></span><input name="title" type="text" maxlength="180" placeholder="Contoh: Senja di Kampus" required></label>
-          <label class="form-field"><span>Nama artis</span><input name="artist" type="text" maxlength="180" placeholder="Nama penyanyi / band"></label>
-          <label class="form-field"><span>Genre</span><input name="genre" type="text" maxlength="80" placeholder="Pop, Indie, Rock..."></label>
-          <label class="form-field field-full"><span>File audio <b>*</b></span><input id="audioFile" name="audio" type="file" accept="audio/*" required><small>Format audio yang didukung browser, misalnya MP3 atau M4A.</small></label>
-          <label class="form-field field-full"><span>Cover lagu (opsional)</span><input id="coverFile" name="cover" type="file" accept="image/*"><small>Gunakan gambar JPG, PNG, atau WebP.</small></label>
-        </div>
-        <div class="upload-progress" id="uploadProgress" hidden><div class="progress-track"><span id="uploadProgressFill"></span></div><small id="uploadProgressText">Menyiapkan upload...</small></div>
-        <div class="form-actions"><button class="button button-outline" id="cancelUploadBtn" type="button">Batal</button><button class="button button-primary" id="submitUploadBtn" type="submit">Upload ke library <span>↗</span></button></div>
-        <p class="form-notice">Upload hanya tersedia untuk akun admin yang diizinkan.</p>
-      </form>
-    </section>
-  </div>
-  <div class="modal-backdrop" id="createPlaylistModal" hidden>
-    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="createPlaylistTitle">
-      <div class="modal-header">
-        <div><div class="eyebrow eyebrow-dark">KOLEKSI MUSIK PRIBADI</div><h2 id="createPlaylistTitle">Buat <span>playlist</span></h2><p>Beri nama playlist untuk mengumpulkan lagu pilihanmu.</p></div>
-        <button class="modal-close" id="closeCreatePlaylistBtn" type="button" aria-label="Tutup">×</button>
-      </div>
-      <form id="createPlaylistForm">
-        <label class="form-field" for="newPlaylistName"><span>Nama playlist</span><input id="newPlaylistName" name="playlistName" type="text" maxlength="50" placeholder="Contoh: Lagu Favoritku" autocomplete="off" required></label>
-        <p class="form-notice">Playlist ini tersimpan di akun anggota dan bisa dibuka kembali setelah login.</p>
-        <div class="form-actions"><button class="button button-outline" id="cancelCreatePlaylistBtn" type="button">Batal</button><button class="button button-primary" id="saveNewPlaylistBtn" type="submit">Buat playlist</button></div>
-      </form>
-    </section>
-  </div>
-  <div class="youtube-modal-backdrop" id="youtubeModal" hidden>
-    <section class="youtube-modal-card" role="dialog" aria-modal="true" aria-labelledby="youtubeModalTitle">
-      <div class="youtube-modal-heading"><div><strong id="youtubeModalTitle">Video YouTube</strong><small id="youtubeModalArtist">KOMSI Music Library</small></div><button id="closeYoutubeModalBtn" type="button" aria-label="Tutup video">×</button></div>
-      <div class="youtube-frame-wrap"><iframe id="youtubeFrame" title="Video YouTube lagu KOMSI" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    </section>
-  </div>
-  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
-</body>
-</html>
