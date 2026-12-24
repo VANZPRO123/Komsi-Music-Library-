@@ -245,7 +245,13 @@
       const button = $(selector);
       if (button) button.classList.toggle("active", button.id === activeId);
     });
-    $$("#playlistNavList .playlist-nav-item, #mobilePlaylistNavList .playlist-nav-item").forEach(button => button.classList.toggle("active", button.dataset.playlistId === activePlaylistId && activeView === "playlist"));
+    $("#playlistNavList .playlist-nav-item, #mobilePlaylistNavList .playlist-nav-item").forEach(button => button.classList.toggle("active", button.dataset.playlistId === activePlaylistId && activeView === "playlist"));
+    $(".mobile-nav-item").forEach(button => {
+      const active = button.dataset.mobileView === activeView || (button.dataset.mobileView === "discover" && activeView === "playlist");
+      button.classList.toggle("active", active);
+      if (active) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
   }
 
   function renderPlaylistNavigation() {
@@ -608,6 +614,18 @@
       renderSongs();
     });
     $("#exploreBtn").addEventListener("click", () => $("#librarySection").scrollIntoView({ behavior: "smooth" }));
+    $(".mobile-main-nav").addEventListener("click", event => {
+      const button = event.target.closest("[data-mobile-view]");
+      if (!button) return;
+      const view = button.dataset.mobileView;
+      activeView = view;
+      activePlaylistId = null;
+      updateActiveNavigation();
+      renderPlaylistDetail();
+      renderSongs();
+      if (view === "discover") window.scrollTo({ top: 0, behavior: "smooth" });
+      else $("#librarySection").scrollIntoView({ behavior: "smooth" });
+    });
     $("#homeNav").addEventListener("click", () => {
       activeView = "discover";
       activePlaylistId = null;
