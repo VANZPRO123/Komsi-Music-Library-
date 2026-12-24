@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=adminmobile2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
-  <script defer src="app.js?v=20261224-loginfix1"></script>
+  <script defer src="app.js?v=20261224-autologin1"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -130,15 +130,6 @@
   </section>
 
 
-  <div class="modal-backdrop" id="loginChoiceModal" hidden>
-    <section class="modal-card login-choice-card" role="dialog" aria-modal="true" aria-labelledby="loginChoiceTitle">
-      <div class="modal-header"><div><div class="eyebrow eyebrow-dark">KOMSI MUSIC LIBRARY</div><h2 id="loginChoiceTitle">Pilih <span>akses login</span></h2><p>Masuk sesuai jenis akun yang kamu gunakan.</p></div><button class="modal-close" id="closeLoginChoiceBtn" type="button" aria-label="Tutup">×</button></div>
-      <div class="login-choice-actions">
-        <button class="button button-primary" id="chooseMemberLoginBtn" type="button">Login Anggota <b>↗</b></button>
-        <a class="button button-outline" href="./admin.html">Login Admin <b>↗</b></a>
-      </div>
-    </section>
-  </div>
   <div class="modal-backdrop" id="memberAuthModal" hidden>
     <section class="modal-card member-auth-card" role="dialog" aria-modal="true" aria-labelledby="memberAuthTitle">
       <div class="modal-header"><div><div class="eyebrow eyebrow-dark">KOMSI MEMBER ACCOUNT</div><h2 id="memberAuthTitle">Akun <span>anggota</span></h2><p>Masuk atau daftar untuk menyimpan favorit dan playlist di semua perangkat.</p></div><button class="modal-close" id="closeMemberAuthBtn" type="button" aria-label="Tutup">×</button></div>
