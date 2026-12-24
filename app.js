@@ -75,6 +75,38 @@
     const sec = Math.floor(seconds % 60).toString().padStart(2, "0");
     return `${min}:${sec}`;
   };
+  function getYouTubeVideoId(value) {
+    const raw = clean(value);
+    if (!raw) return "";
+    try {
+      const url = new URL(raw);
+      const host = url.hostname.toLowerCase().replace(/^www\\./, "");
+      let id = "";
+      if (host === "youtu.be") id = url.pathname.split("/").filter(Boolean)[0] || "";
+      else if (["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"].includes(host)) {
+        id = url.searchParams.get("v") || "";
+        if (!id) { const match = url.pathname.match(/^\\/(?:embed|shorts|live)\\/([A-Za-z0-9_-]{11})/); if (match) id = match[1]; }
+      }
+      return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+    } catch (_) { return ""; }
+  }
+  function openYouTube(songId) {
+    const song = songs.find(item => String(item.id) === String(songId));
+    const videoId = song && getYouTubeVideoId(song.youtube_url);
+    if (!videoId) { toast("Video YouTube belum tersedia atau tautannya tidak valid.", "error"); return; }
+    $("#youtubeModalTitle").textContent = song.title || "Video YouTube";
+    $("#youtubeModalArtist").textContent = song.artist || "KOMSI Music Library";
+    $("#youtubeFrame").src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0";
+    $("#youtubeModal").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeYouTube() {
+    const modal = $("#youtubeModal");
+    if (!modal) return;
+    modal.hidden = true;
+    $("#youtubeFrame").src = "";
+    document.body.style.overflow = "";
+  }
   const formatDate = (value) => {
     if (!value) return "KOMSI library";
     const date = new Date(value);
@@ -185,7 +217,7 @@
       return;
     }
     const { data, error } = await db.from("songs")
-      .select("id,title,artist,genre,audio_url,cover_url,duration,play_count,created_at")
+      .select("id,title,artist,genre,audio_url,cover_url,youtube_url,duration,play_count,created_at")
       .order("created_at", { ascending: false });
     if (error) {
       showState("error");
@@ -344,6 +376,7 @@
         <h3 class="song-title" title="${title}">${title}</h3>
         <p class="song-artist" title="${artist}">${artist}</p>
         <div class="song-bottom"><span class="song-date">${escapeHTML(formatDate(song.created_at))}</span>
+        ${song.youtube_url ? `<button class="song-youtube-button" data-youtube-id="${escapeHTML(song.id)}" type="button" aria-label="Tonton video YouTube ${title}" title="Tonton di YouTube">▶ Video</button>` : ""}
         <button class="favorite-song ${favoriteIds.has(String(song.id)) ? "is-favorite" : ""}" data-favorite-id="${escapeHTML(song.id)}" type="button" aria-label="${favoriteIds.has(String(song.id)) ? "Hapus dari" : "Tambah ke"} favorit" aria-pressed="${favoriteIds.has(String(song.id))}">${favoriteIds.has(String(song.id)) ? "♥" : "♡"}</button>
         ${activeView === "playlist" ? `<button class="add-playlist-song remove-playlist-song" data-remove-playlist-song-id="${escapeHTML(song.id)}" type="button" aria-label="Hapus dari playlist" title="Hapus dari playlist">−</button>` : `<button class="add-playlist-song" data-playlist-song-id="${escapeHTML(song.id)}" type="button" aria-label="Tambahkan ke playlist" title="Tambahkan ke playlist">＋</button>`}
         </div>
@@ -577,6 +610,9 @@
       if (event.key === "Escape" && !els.uploadModal.hidden) closeUploadModal();
     });
     els.uploadForm.addEventListener("submit", handleUpload);
+    $("#closeYoutubeModalBtn").addEventListener("click", closeYouTube);
+    $("#youtubeModal").addEventListener("click", event => { if (event.target === $("#youtubeModal")) closeYouTube(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("#youtubeModal").hidden) closeYouTube(); });
     els.search.addEventListener("input", renderSongs);
     els.sort.addEventListener("change", renderSongs);
     els.chips.addEventListener("click", event => {
@@ -587,6 +623,8 @@
       renderSongs();
     });
     els.grid.addEventListener("click", event => {
+      const youtube = event.target.closest("[data-youtube-id]");
+      if (youtube) { openYouTube(youtube.dataset.youtubeId); return; }
       const favorite = event.target.closest("[data-favorite-id]");
       if (favorite) { toggleFavorite(favorite.dataset.favoriteId); return; }
       const addPlaylist = event.target.closest("[data-playlist-song-id]");
