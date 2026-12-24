@@ -512,3 +512,49 @@ body{
 .youtube-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#08080b}
 .youtube-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:600px){.youtube-modal-backdrop{padding:10px}.youtube-modal-card{border-radius:14px}.youtube-modal-heading{padding:11px 12px}.youtube-modal-heading strong{font-size:12px}}
+
+
+/* ===== EMBED HOME MODE — compact standalone iframe presentation ===== */
+.embed-mode,
+.embed-mode body{min-height:100%;width:100%;margin:0;overflow-x:hidden;background:#f7f6fa}
+.embed-mode body{padding-bottom:104px}
+.embed-mode .app-shell{display:block;min-height:100vh;width:100%;max-width:none;margin:0}
+.embed-mode .sidebar,
+.embed-mode .topbar,
+.embed-mode .mobile-main-nav,
+.embed-mode .main-footer{display:none!important}
+.embed-mode .main-content{width:100%;min-width:0;margin:0;padding:0 22px 24px}
+.embed-mode .hero{width:100%;max-width:none;min-height:clamp(210px,32vw,340px);margin:0 0 22px;padding:clamp(25px,5vw,48px);border-radius:0 0 22px 22px}
+.embed-mode .hero-copy{max-width:620px}
+.embed-mode .hero h1{font-size:clamp(27px,5vw,46px)}
+.embed-mode .stats-row{margin-top:0}
+.embed-mode .section-heading,
+.embed-mode .library-section,
+.embed-mode #librarySection{scroll-margin-top:14px}
+.embed-mode .player-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;min-height:76px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;padding:10px 16px;border-radius:14px 14px 0 0}
+.embed-mode .player-volume{display:none}
+.embed-mode .player-track{min-width:0}
+.embed-mode .player-cover{width:42px;height:42px;flex-basis:42px}
+.embed-mode .player-controls{gap:8px;flex-wrap:nowrap}
+.embed-mode .progress-wrap{max-width:none;min-width:0}
+.embed-mode .player-controls .player-control{flex:0 0 24px}
+.embed-mode .player-controls .progress-wrap{flex:1}
+.embed-mode .modal-backdrop{z-index:300}
+@media(max-width:700px){
+  .embed-mode body{padding-bottom:132px}
+  .embed-mode .main-content{padding:0 12px 18px}
+  .embed-mode .hero{min-height:205px;padding:25px 20px;border-radius:0 0 17px 17px}
+  .embed-mode .hero-copy{max-width:100%}
+  .embed-mode .hero-art{right:-7%;width:39%;opacity:.42}
+  .embed-mode .hero h1{font-size:clamp(25px,7vw,34px)}
+  .embed-mode .stats-row{gap:8px;margin-bottom:18px}
+  .embed-mode .stat-card{padding:12px 10px}
+  .embed-mode .player-bar{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 10px;min-height:68px}
+  .embed-mode .player-track-copy strong{font-size:10px}
+  .embed-mode .player-track-copy span{font-size:9px}
+  .embed-mode .player-cover{width:36px;height:36px;flex-basis:36px}
+  .embed-mode .player-controls{gap:5px}
+  .embed-mode .player-controls .player-control{width:21px;flex-basis:21px;font-size:14px}
+  .embed-mode .player-play{width:32px;height:32px;flex:0 0 32px}
+  .embed-mode .progress-wrap{display:none}
+}
