@@ -485,3 +485,30 @@ body{
 @media(max-width:380px){
   .mobile-nav-item{gap:5px;font-size:10px;padding:7px 4px}
 }
+
+
+/* YouTube embed actions and responsive viewer */
+.song-youtube-button{
+  display:inline-flex;align-items:center;gap:5px;min-height:25px;
+  padding:5px 8px;border:1px solid #f2d7dc;border-radius:8px;
+  background:#fff5f6;color:#c83f50;font:700 9px 'DM Sans',sans-serif;
+  white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,transform .18s
+}
+.song-youtube-button:hover{background:#ffe9ec;border-color:#e9b8c0;transform:translateY(-1px)}
+.youtube-modal-backdrop{
+  position:fixed;inset:0;z-index:60;display:grid;place-items:center;
+  padding:18px;background:rgba(13,12,20,.78);backdrop-filter:blur(8px)
+}
+.youtube-modal-backdrop[hidden]{display:none!important}
+.youtube-modal-card{
+  width:min(900px,100%);overflow:hidden;border:1px solid #ffffff20;
+  border-radius:19px;background:#17151f;box-shadow:0 25px 90px #0008
+}
+.youtube-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 17px;color:#fff}
+.youtube-modal-heading>div{display:grid;gap:4px;min-width:0}
+.youtube-modal-heading strong{font:600 14px 'Space Grotesk',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.youtube-modal-heading small{font-size:10px;color:#aaa6b7}
+.youtube-modal-heading button{width:34px;height:34px;flex:0 0 34px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff10;color:#fff;font-size:22px}
+.youtube-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#08080b}
+.youtube-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:600px){.youtube-modal-backdrop{padding:10px}.youtube-modal-card{border-radius:14px}.youtube-modal-heading{padding:11px 12px}.youtube-modal-heading strong{font-size:12px}}
