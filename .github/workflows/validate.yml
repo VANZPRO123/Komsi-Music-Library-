@@ -17,6 +17,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Check JavaScript syntax
         run: node --check app.js
+      - name: Check admin portal JavaScript syntax
+        run: node --check admin.js
       - name: Verify Supabase SDK is pinned
         run: |
           grep -q '@supabase/supabase-js@2.119.0' index.html
