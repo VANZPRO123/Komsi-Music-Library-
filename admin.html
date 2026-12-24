@@ -58,19 +58,33 @@
     <section class="panel" aria-labelledby="uploadTitle">
       <div class="eyebrow">KONTEN</div>
       <h2 id="uploadTitle">Tambah lagu</h2>
-      <p class="muted">Lengkapi informasi lagu, lalu unggah audio dan cover ke penyimpanan KOMSI.</p>
-      <form id="uploadForm">
+      <p class="muted">Pilih cara menambahkan lagu. Lagu YouTube dapat mengambil metadata otomatis, atau isi formulir manual untuk lagu non-YouTube.</p>
+      <div class="upload-mode-switch" role="group" aria-label="Metode tambah lagu">
+        <button class="upload-mode-button active" type="button" data-upload-mode="youtube" aria-pressed="true">Dari YouTube</button>
+        <button class="upload-mode-button" type="button" data-upload-mode="manual" aria-pressed="false">Tanpa YouTube</button>
+      </div>
+      <form id="uploadForm" data-mode="youtube">
         <div class="form-grid">
-          <label class="wide">Link YouTube *
+          <div id="youtubeUploadFields" class="wide">
+          <label>Link YouTube *
             <input name="youtube" type="url" inputmode="url" autocomplete="off" required placeholder="Tempel link video YouTube KOMSI di sini">
             <small>Judul, nama kanal, cover, dan embed akan diambil otomatis dari video.</small>
           </label>
-          <div class="youtube-preview wide" id="youtubePreview" hidden aria-live="polite">
+          <div class="youtube-preview" id="youtubePreview" hidden aria-live="polite">
             <img id="youtubePreviewImage" src="" alt="Pratinjau thumbnail YouTube">
             <div class="youtube-preview-copy">
               <strong id="youtubePreviewTitle">Mengambil informasi video...</strong>
               <small id="youtubePreviewArtist"></small>
               <span id="youtubeMetaStatus">Menunggu link YouTube.</span>
+            </div>
+          </div>
+          </div>
+          <div id="manualUploadFields" class="wide" hidden>
+            <div class="form-grid">
+              <label>Judul lagu *<input name="title" type="text" maxlength="180" placeholder="Masukkan judul lagu" disabled required></label>
+              <label>Nama artis/penyanyi *<input name="artist" type="text" maxlength="180" placeholder="Masukkan nama artis" disabled required></label>
+              <label class="wide">Genre *<input name="genre" type="text" maxlength="80" placeholder="Contoh: Pop, Rock, Tradisional" disabled required></label>
+              <label class="wide">Cover lagu (opsional)<input name="cover" type="file" accept="image/*" disabled><small>Format gambar · Maksimal 10 MB.</small></label>
             </div>
           </div>
           <label class="wide">File audio *
