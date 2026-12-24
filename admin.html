@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./admin.css?v=20261224-filepicker1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
-<script defer src="./admin.js?v=20261224-ui2"></script>
+<script defer src="./admin.js?v=20261224-youtube1"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -69,6 +69,10 @@
           </label>
           <label>Genre
             <input name="genre" type="text" maxlength="80" placeholder="Pop, Indie, Rock...">
+          </label>
+          <label class="wide">Link YouTube (opsional)
+            <input name="youtube" type="url" inputmode="url" placeholder="https://youtu.be/... atau https://youtube.com/watch?v=...">
+            <small>Video YouTube akan tampil sebagai embed pada kartu lagu. Boleh dikosongkan.</small>
           </label>
           <label>File audio *
             <input name="audio" type="file" accept="audio/*" required>
