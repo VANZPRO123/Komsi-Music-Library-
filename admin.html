@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101014">
+<meta name="description" content="Portal Admin KOMSI Music Library"><title>Portal Admin — KOMSI Music Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./admin.css?v=1"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script><script defer src="./admin.js?v=1"></script>
+</head>
+<body><main class="admin-shell">
+<header class="admin-top"><a class="brand" href="./"><span class="brand-mark">K</span><span><b>KOMSI</b><small>MUSIC LIBRARY · ADMIN</small></span></a><a class="back-link" href="./">← Halaman utama</a></header>
+<section class="login-panel" id="loginPanel"><div class="eyebrow">AREA TERBATAS · ADMINISTRATOR</div><h1>Portal <span>Admin</span></h1><p class="muted">Masuk menggunakan akun admin KOMSI untuk mengelola koleksi musik.</p>
+<form id="loginForm"><label>Email admin<input name="email" type="email" autocomplete="username" placeholder="Email admin" required></label><label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Password" required></label><button class="primary" id="loginButton" type="submit">Masuk ke portal ↗</button></form><p class="notice" id="loginNotice" role="status"></p></section>
+<section class="dashboard" id="dashboard" hidden><div class="welcome-row"><div><div class="eyebrow">ADMIN WORKSPACE</div><h1>Kelola <span>koleksi musik</span></h1><p class="muted">Tambah lagu baru, pantau koleksi, dan kelola konten KOMSI.</p></div><button class="outline" id="logoutButton" type="button">Keluar</button></div>
+<div class="stats"><article><small>TOTAL LAGU</small><strong id="totalSongs">0</strong></article><article><small>TOTAL PEMUTARAN</small><strong id="totalPlays">0</strong></article><article><small>JUMLAH GENRE</small><strong id="totalGenres">0</strong></article></div>
+<section class="panel"><div class="eyebrow">KONTEN</div><h2>Tambah lagu</h2><p class="muted">Unggah audio dan cover ke penyimpanan KOMSI.</p>
+<form id="uploadForm"><div class="form-grid"><label>Judul lagu *<input name="title" type="text" maxlength="180" required placeholder="Judul lagu"></label><label>Nama artis<input name="artist" type="text" maxlength="180" placeholder="Nama penyanyi / band"></label><label>Genre<input name="genre" type="text" maxlength="80" placeholder="Pop, Indie, Rock..."></label><label>File audio *<input name="audio" type="file" accept="audio/*" required><small>Maksimal 100 MB.</small></label><label class="wide">Cover lagu (opsional)<input name="cover" type="file" accept="image/*"><small>Maksimal 10 MB.</small></label></div>
+<div class="progress" id="progress" hidden><span id="progressBar"></span></div><p class="notice" id="uploadNotice" role="status"></p><button class="primary" id="uploadButton" type="submit">Upload lagu ke library ↗</button></form></section>
+<section class="panel"><div class="list-heading"><div><div class="eyebrow">DATABASE KOLEKSI</div><h2>Daftar lagu</h2></div><button class="outline" id="refreshButton" type="button">↻ Muat ulang</button></div><div id="songList" class="song-list"><p class="muted">Memuat koleksi...</p></div></section>
+<p class="footer-note">Portal Admin KOMSI Music Library · Hak akses dibatasi untuk akun admin.</p></section>
+</main><div class="toast-region" id="toastRegion" aria-live="polite"></div></body></html>
