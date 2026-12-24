@@ -85,11 +85,7 @@
   const safeFileName = (file) => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${slug(file.name.replace(/\.[^.]+$/, ""))}.${(file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "")}`;
 
   function setAdminUI() {
-    const adminButtons = ["#addSongBtn", "#emptyUploadBtn", "#heroAdminBtn"];
-    adminButtons.forEach(selector => {
-      const button = $(selector);
-      if (button) button.hidden = false;
-    });
+    // Pengelolaan koleksi dipindahkan ke halaman admin.html.
     if (els.login) {
       els.login.hidden = isAdmin();
       els.login.textContent = "Login Admin";
@@ -99,7 +95,7 @@
       const displayName = currentUser?.user_metadata?.display_name;
       els.memberAuth.textContent = currentUser ? (displayName ? String(displayName).slice(0, 18) : "Akun Anggota") : "Login Anggota";
     }
-    if (els.logout) { els.logout.hidden = !currentUser; els.logout.textContent = isAdmin() ? "Keluar Admin" : "Keluar"; }
+    if (els.logout) { els.logout.hidden = !currentUser || isAdmin(); els.logout.textContent = "Keluar"; }
     $$(".delete-song").forEach(button => button.hidden = !isAdmin());
   }
 
@@ -347,7 +343,7 @@
         <div class="song-bottom"><span class="song-date">${escapeHTML(formatDate(song.created_at))}</span>
         <button class="favorite-song ${favoriteIds.has(String(song.id)) ? "is-favorite" : ""}" data-favorite-id="${escapeHTML(song.id)}" type="button" aria-label="${favoriteIds.has(String(song.id)) ? "Hapus dari" : "Tambah ke"} favorit" aria-pressed="${favoriteIds.has(String(song.id))}">${favoriteIds.has(String(song.id)) ? "♥" : "♡"}</button>
         ${activeView === "playlist" ? `<button class="add-playlist-song remove-playlist-song" data-remove-playlist-song-id="${escapeHTML(song.id)}" type="button" aria-label="Hapus dari playlist" title="Hapus dari playlist">−</button>` : `<button class="add-playlist-song" data-playlist-song-id="${escapeHTML(song.id)}" type="button" aria-label="Tambahkan ke playlist" title="Tambahkan ke playlist">＋</button>`}
-        ${isAdmin() ? `<button class="delete-song" data-delete-id="${escapeHTML(song.id)}" type="button">Hapus</button>` : ""}</div>
+        </div>
       </article>`;
     }).join("");
   }
@@ -546,7 +542,7 @@
   }
 
   function bindEvents() {
-    els.login.addEventListener("click", () => loginAdmin());
+    if (els.login) els.login.addEventListener("click", () => loginAdmin());
     els.logout.addEventListener("click", logoutAdmin);
     els.memberAuth.addEventListener("click", () => currentUser && !isAdmin() ? openProfile() : openMemberAuth());
     $("#closeProfileBtn").addEventListener("click", closeProfile);
