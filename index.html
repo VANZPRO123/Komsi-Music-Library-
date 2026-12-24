@@ -9,7 +9,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>if(new URLSearchParams(location.search).get("embed")==="home")document.documentElement.classList.add("embed-mode");</script>
+  <script>
+    const isEmbedHome = new URLSearchParams(location.search).get("embed") === "home";
+    if (isEmbedHome) {
+      document.documentElement.classList.add("embed-mode");
+      document.addEventListener("click", function(event) {
+        const control = event.target.closest("button, a, [role='button']");
+        if (!control) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        const originalPage = new URL(location.pathname, location.origin).href;
+        window.open(originalPage, "_blank", "noopener");
+      }, true);
+    }
+  </script>
   <link rel="stylesheet" href="style.css?v=20261224-embed2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
   <script defer src="app.js?v=20261224-memberloginfix1"></script>
