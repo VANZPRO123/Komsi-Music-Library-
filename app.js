@@ -845,8 +845,9 @@
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       return db;
     })();
-    bindEvents(); updateActiveNavigation(); setAdminUI();
     try {
+      // Event binding ikut berada di dalam try agar satu elemen yang gagal tidak membuat loading abadi.
+      bindEvents(); updateActiveNavigation(); setAdminUI();
       await Promise.race([
         supabaseReady,
         new Promise((_, reject) => window.setTimeout(() => reject(new Error("Inisialisasi Supabase melewati batas waktu 10 detik.")), 10000))
