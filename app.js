@@ -45,6 +45,7 @@
   let playSessionId = 0;
   let countedPlaySessionId = -1;
   let pendingPlaySessionId = -1;
+  let pendingCreatePlaylist = false;
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
