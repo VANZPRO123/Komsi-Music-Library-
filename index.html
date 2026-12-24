@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261224-mobilenav1">
+  <link rel="stylesheet" href="style.css?v=20261224-youtube1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
-  <script defer src="app.js?v=20261224-mobilenav1"></script>
+  <script defer src="app.js?v=20261224-youtube1"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -196,6 +196,12 @@
         <p class="form-notice">Playlist ini tersimpan di akun anggota dan bisa dibuka kembali setelah login.</p>
         <div class="form-actions"><button class="button button-outline" id="cancelCreatePlaylistBtn" type="button">Batal</button><button class="button button-primary" id="saveNewPlaylistBtn" type="submit">Buat playlist</button></div>
       </form>
+    </section>
+  </div>
+  <div class="youtube-modal-backdrop" id="youtubeModal" hidden>
+    <section class="youtube-modal-card" role="dialog" aria-modal="true" aria-labelledby="youtubeModalTitle">
+      <div class="youtube-modal-heading"><div><strong id="youtubeModalTitle">Video YouTube</strong><small id="youtubeModalArtist">KOMSI Music Library</small></div><button id="closeYoutubeModalBtn" type="button" aria-label="Tutup video">×</button></div>
+      <div class="youtube-frame-wrap"><iframe id="youtubeFrame" title="Video YouTube lagu KOMSI" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     </section>
   </div>
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
