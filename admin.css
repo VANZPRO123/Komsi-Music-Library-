@@ -19,3 +19,12 @@
 .youtube-preview-copy small{font-size:10px;color:var(--muted)}
 .youtube-preview-copy span{font-size:10px;color:#7566b3;line-height:1.45}
 @media(max-width:600px){.youtube-preview{gap:10px;padding:10px}.youtube-preview>img{width:88px;height:62px;flex-basis:88px}.youtube-preview-copy strong{font-size:11px}}
+
+/* Upload method selector */
+.upload-mode-switch{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 20px}
+.upload-mode-button{border:1px solid var(--line,#e5e5ec);background:#fff;color:var(--muted,#666);border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.upload-mode-button.active{background:#24213a;color:#fff;border-color:#24213a}
+.upload-mode-button:focus-visible{outline:3px solid #a99aff;outline-offset:3px}
+#youtubeUploadFields[hidden],#manualUploadFields[hidden]{display:none}
+#manualUploadFields>.form-grid{margin:0}
+@media(max-width:560px){.upload-mode-switch{display:grid;grid-template-columns:1fr 1fr}.upload-mode-button{padding:10px 8px;font-size:13px}}
