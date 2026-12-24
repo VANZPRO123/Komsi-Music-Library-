@@ -125,6 +125,38 @@ async function compressYouTubeThumbnail(url){
   throw error;
  }finally{clearTimeout(timer);if(bitmap)bitmap.close()}
 }
+async function compressManualCover(file){
+ if(!(file instanceof File)||!file.size)throw new Error("Pilih file cover gambar yang valid.");
+ if(!file.type.startsWith("image/"))throw new Error("File cover harus berupa gambar.");
+ if(!("createImageBitmap" in window))throw new Error("Browser tidak mendukung kompresi gambar otomatis.");
+ let bitmap;
+ try{
+  bitmap=await createImageBitmap(file);
+  let width=bitmap.width,height=bitmap.height;
+  if(!width||!height)throw new Error("Dimensi gambar cover tidak valid.");
+  const maxDimension=1600,scale=Math.min(1,maxDimension/Math.max(width,height));
+  width=Math.max(1,Math.round(width*scale));height=Math.max(1,Math.round(height*scale));
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+  if(!ctx)throw new Error("Gagal menyiapkan kompresi cover.");
+  const toJpeg=quality=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Gagal mengompres cover.")),"image/jpeg",quality));
+  let output=null;
+  for(let resize=0;resize<8;resize++){
+   canvas.width=width;canvas.height=height;
+   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);ctx.drawImage(bitmap,0,0,width,height);
+   for(const quality of [0.86,0.78,0.70,0.62,0.54,0.46,0.38]){
+    output=await toJpeg(quality);
+    if(output.size<1000000)break;
+   }
+   if(output&&output.size<1000000)break;
+   width=Math.max(240,Math.round(width*0.8));height=Math.max(135,Math.round(height*0.8));
+  }
+  if(!output||output.size>=1000000)throw new Error("Cover belum bisa diperkecil hingga di bawah 1 MB.");
+  return new File([output],(file.name.replace(/\.[^.]+$/,"")||"cover")+"-compressed.jpg",{type:"image/jpeg",lastModified:Date.now()});
+ }catch(error){
+  if(error.name==="InvalidStateError"||error.name==="EncodingError")throw new Error("File cover tidak dapat dibaca. Coba gunakan gambar lain.");
+  throw error;
+ }finally{if(bitmap)bitmap.close()}
+}
 async function uploadSong(e){
  e.preventDefault();if(busy)return;if(!allowed()){toast("Login admin diperlukan.","error");return}
  const f=e.currentTarget,v=new FormData(f),manual=f.dataset.mode==="manual",youtubeInput=clean(v.get("youtube")),audio=v.get("audio"),cover=v.get("cover");
@@ -144,7 +176,9 @@ async function uploadSong(e){
   const audioUrl=await uploadFile("audio",audio);$("#progressBar").style.width="55%";
   let coverUrl=null;
   if(manual&&cover instanceof File&&cover.size){
-   coverUrl=await uploadFile("covers",cover);
+   notice("#uploadNotice","Mengompres cover manual menjadi di bawah 1 MB...");
+   const compressedCover=await compressManualCover(cover);
+   coverUrl=await uploadFile("covers",compressedCover);
   }else if(!manual){
    notice("#uploadNotice","Mengompres thumbnail YouTube menjadi di bawah 1 MB...");
    const compressedThumbnail=await compressYouTubeThumbnail(meta.thumbnail);
