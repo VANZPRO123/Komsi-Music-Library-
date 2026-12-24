@@ -216,13 +216,27 @@
       setConnection("Tidak terhubung", false);
       return;
     }
-    const { data, error } = await db.from("songs")
-      .select("id,title,artist,genre,audio_url,cover_url,youtube_url,duration,play_count,created_at")
-      .order("created_at", { ascending: false });
+    let result;
+    try {
+      result = await db.from("songs")
+        .select("id,title,artist,genre,audio_url,cover_url,youtube_url,duration,play_count,created_at")
+        .order("created_at", { ascending: false })
+        .abortSignal(AbortSignal.timeout(12000));
+    } catch (requestError) {
+      showState("error");
+      els.errorMessage.textContent = "Koneksi ke server terlalu lama. Periksa internet lalu tekan Coba Lagi.";
+      setConnection("Koneksi lambat", false);
+      console.error("Supabase load songs timeout:", requestError);
+      return;
+    }
+    const { data, error } = result;
     if (error) {
       showState("error");
-      els.errorMessage.textContent = `Supabase: ${error.message}`;
-      setConnection("Periksa koneksi", false);
+      const timedOut = error.name === "AbortError" || /abort|timeout/i.test(error.message || "");
+      els.errorMessage.textContent = timedOut
+        ? "Server membutuhkan waktu terlalu lama. Periksa koneksi internet lalu tekan Coba Lagi."
+        : `Supabase: ${error.message}`;
+      setConnection(timedOut ? "Koneksi lambat" : "Periksa koneksi", false);
       console.error("Supabase load songs:", error);
       return;
     }
@@ -823,7 +837,15 @@
       const { data, error } = await db.auth.getSession();
       if (error) console.warn("Get session:", error.message);
       currentUser = data && data.session ? data.session.user : null;
-      if (currentUser) await loadMemberData();
+      if (currentUser) {
+        // Sinkronisasi playlist/favorit berjalan di latar belakang agar tidak menahan koleksi lagu.
+        loadMemberData().catch(error => {
+          console.warn("Member data sync failed:", error);
+          playlists = [];
+          favoriteIds = new Set();
+          renderPlaylistNavigation();
+        });
+      }
       setAdminUI();
       db.auth.onAuthStateChange((event, session) => {
         currentUser = session ? session.user : null; setAdminUI();
