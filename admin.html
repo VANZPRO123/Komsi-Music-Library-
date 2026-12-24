@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./admin.css?v=20261224-dual-upload1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
-<script defer src="./admin.js?v=20261224-dual-upload1"></script>
+<script defer src="./admin.js?v=20261224-thumbnail-compress1"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -68,7 +68,7 @@
           <div id="youtubeUploadFields" class="wide">
           <label>Link YouTube *
             <input name="youtube" type="url" inputmode="url" autocomplete="off" required placeholder="Tempel link video YouTube KOMSI di sini">
-            <small>Judul, nama kanal, cover, dan embed akan diambil otomatis dari video.</small>
+            <small>Judul, nama kanal, dan thumbnail diambil otomatis. Thumbnail dikompres di bawah 1 MB sebelum disimpan.</small>
           </label>
           <div class="youtube-preview" id="youtubePreview" hidden aria-live="polite">
             <img id="youtubePreviewImage" src="" alt="Pratinjau thumbnail YouTube">
