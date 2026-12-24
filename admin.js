@@ -89,6 +89,42 @@ function setUploadMode(mode){
 }
 function fileName(f){const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,""),base=f.name.replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"file";return Date.now()+"-"+Math.random().toString(36).slice(2,8)+"-"+base+"."+ext}
 async function uploadFile(bucket,file){const path=fileName(file),{error}=await db.storage.from(bucket).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||undefined});if(error)throw new Error(bucket+": "+error.message);const {data}=db.storage.from(bucket).getPublicUrl(path);if(!data||!data.publicUrl)throw new Error("URL publik bucket "+bucket+" tidak tersedia.");return data.publicUrl}
+
+async function compressYouTubeThumbnail(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ let bitmap;
+ try{
+  const response=await fetch(url,{mode:"cors",signal:controller.signal,cache:"force-cache"});
+  if(!response.ok)throw new Error("Thumbnail YouTube gagal diunduh.");
+  const sourceBlob=await response.blob();
+  if(!sourceBlob.type.startsWith("image/"))throw new Error("File thumbnail dari YouTube bukan gambar yang valid.");
+  if(!("createImageBitmap" in window))throw new Error("Browser tidak mendukung pemrosesan thumbnail otomatis.");
+  bitmap=await createImageBitmap(sourceBlob);
+  let width=bitmap.width,height=bitmap.height;
+  const maxDimension=1280,scale=Math.min(1,maxDimension/Math.max(width,height));
+  width=Math.max(1,Math.round(width*scale));height=Math.max(1,Math.round(height*scale));
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+  if(!ctx)throw new Error("Gagal menyiapkan kompresi gambar.");
+  const toJpeg=(quality)=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Gagal mengompres thumbnail.")),"image/jpeg",quality));
+  let output=null;
+  for(let resize=0;resize<7;resize++){
+   canvas.width=width;canvas.height=height;
+   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);ctx.drawImage(bitmap,0,0,width,height);
+   for(const quality of [0.84,0.74,0.64,0.54,0.44]){
+    output=await toJpeg(quality);
+    if(output.size<1000000)break;
+   }
+   if(output&&output.size<1000000)break;
+   width=Math.max(320,Math.round(width*0.82));height=Math.max(180,Math.round(height*0.82));
+  }
+  if(!output||output.size>=1000000)throw new Error("Thumbnail belum bisa diperkecil hingga di bawah 1 MB.");
+  return new File([output],"youtube-thumbnail-"+Date.now()+".jpg",{type:"image/jpeg",lastModified:Date.now()});
+ }catch(error){
+  if(error.name==="AbortError")throw new Error("Waktu mengunduh thumbnail YouTube habis. Coba lagi.");
+  if(error instanceof TypeError)throw new Error("Thumbnail YouTube tidak dapat diakses untuk dikompres. Coba video lain.");
+  throw error;
+ }finally{clearTimeout(timer);if(bitmap)bitmap.close()}
+}
 async function uploadSong(e){
  e.preventDefault();if(busy)return;if(!allowed()){toast("Login admin diperlukan.","error");return}
  const f=e.currentTarget,v=new FormData(f),manual=f.dataset.mode==="manual",youtubeInput=clean(v.get("youtube")),audio=v.get("audio"),cover=v.get("cover");
@@ -106,8 +142,14 @@ async function uploadSong(e){
  busy=true;const b=$("#uploadButton");b.disabled=true;$("#progress").hidden=false;$("#progressBar").style.width="5%";notice("#uploadNotice","Informasi lagu berhasil diambil. Mengunggah file audio...");
  try{
   const audioUrl=await uploadFile("audio",audio);$("#progressBar").style.width="55%";
-  let coverUrl=meta.thumbnail||null;
-  if(manual&&cover instanceof File&&cover.size){coverUrl=await uploadFile("covers",cover)}
+  let coverUrl=null;
+  if(manual&&cover instanceof File&&cover.size){
+   coverUrl=await uploadFile("covers",cover);
+  }else if(!manual){
+   notice("#uploadNotice","Mengompres thumbnail YouTube menjadi di bawah 1 MB...");
+   const compressedThumbnail=await compressYouTubeThumbnail(meta.thumbnail);
+   coverUrl=await uploadFile("covers",compressedThumbnail);
+  }
   $("#progressBar").style.width="75%";
   const {error}=await db.from("songs").insert({title:meta.title,artist:meta.artist,genre:manual?meta.genre:"YouTube",audio_url:audioUrl,cover_url:coverUrl,youtube_url:meta.url,duration:null,play_count:0});
   if(error)throw error;
